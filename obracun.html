@@ -247,6 +247,10 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 .stat-cell .n{font-family:'Inter',sans-serif;}
 .mockup-stat .n{font-family:'Inter',sans-serif;}
 .btn-primary{box-shadow:0 6px 20px -6px rgba(41,82,227,0.7);}
+
+.ph-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+.ph-art{display:flex;justify-content:center;}
+@media (max-width:900px){.ph-grid{grid-template-columns:1fr;gap:28px;}.ph-art svg{max-width:360px;}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 </head>
@@ -286,12 +290,22 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 
 <header class="section" style="padding-top:calc(var(--sp-24) + 24px);padding-bottom:var(--sp-12);">
   <div class="wrap reveal">
+    <div class="ph-grid"><div class="ph-text">
     <p class="eyebrow"><span class="dot"></span>Modul · Obračun</p>
     <h1 style="max-width:640px;margin-bottom:var(--sp-4);">Obračun koji se radi sam, umjesto da vi gubite dane na tabele.</h1>
     <p class="lede" style="margin-bottom:var(--sp-8);">Platni spisak povezan direktno sa kadrovskom evidencijom - bez ponovnog unosa.</p>
     <div class="cta-row">
       <a href="kontakt.html" class="btn btn-primary">Zatraži demo</a>
-    </div>
+    </div></div>
+    <div class="ph-art"><svg aria-hidden="true" viewBox="0 0 520 400" style="width:100%;max-width:520px;height:auto" fill="none" stroke="#7aa2ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="260" cy="206" rx="235" ry="160" stroke-dasharray="3 9" opacity="0.5"/><ellipse cx="260" cy="206" rx="175" ry="112" stroke-dasharray="2 8" opacity="0.3"/>
+<path d="M120 60h190l40 40v240H120z" fill="#0a1030"/><path d="M310 60v40h40"/>
+<line x1="144" y1="124" x2="250" y2="124"/><rect x="144" y="140" width="80" height="10" rx="2" fill="#7aa2ff" fill-opacity="0.3"/>
+<line x1="144" y1="180" x2="326" y2="180"/><line x1="144" y1="200" x2="326" y2="200"/><line x1="144" y1="220" x2="326" y2="220"/><line x1="144" y1="240" x2="326" y2="240"/>
+<line x1="270" y1="272" x2="326" y2="272"/><rect x="224" y="286" width="102" height="30" rx="4" fill="#7aa2ff" fill-opacity="0.25"/><line x1="144" y1="301" x2="196" y2="301"/>
+<rect x="330" y="150" width="140" height="190" rx="12" fill="#0a1030"/><rect x="346" y="166" width="108" height="36" rx="4"/><line x1="440" y1="184" x2="400" y2="184"/>
+<circle cx="360" cy="232" r="9"/><circle cx="392" cy="232" r="9"/><circle cx="424" cy="232" r="9"/><circle cx="360" cy="264" r="9"/><circle cx="392" cy="264" r="9"/><circle cx="424" cy="264" r="9"/><circle cx="360" cy="296" r="9"/><circle cx="392" cy="296" r="9"/><rect x="412" y="287" width="26" height="18" rx="9" fill="#7aa2ff" fill-opacity="0.35"/>
+<ellipse cx="78" cy="320" rx="26" ry="9" fill="#0a1030"/><path d="M52 320v-14c0 5 12 9 26 9s26-4 26-9v14"/><ellipse cx="78" cy="306" rx="26" ry="9"/>
+</svg></div></div>
   </div>
 </header>
 

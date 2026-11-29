@@ -247,6 +247,10 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 .stat-cell .n{font-family:'Inter',sans-serif;}
 .mockup-stat .n{font-family:'Inter',sans-serif;}
 .btn-primary{box-shadow:0 6px 20px -6px rgba(41,82,227,0.7);}
+
+.ph-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+.ph-art{display:flex;justify-content:center;}
+@media (max-width:900px){.ph-grid{grid-template-columns:1fr;gap:28px;}.ph-art svg{max-width:360px;}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 </head>
@@ -286,12 +290,23 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 
 <header class="section" style="padding-top:calc(var(--sp-24) + 24px);padding-bottom:var(--sp-12);">
   <div class="wrap reveal">
+    <div class="ph-grid"><div class="ph-text">
     <p class="eyebrow"><span class="dot"></span>Modul · Kadrovska</p>
     <h1 style="max-width:640px;margin-bottom:var(--sp-4);">Svaki radnik, svaka smjena, svaki dokument - na jednom mjestu.</h1>
     <p class="lede" style="margin-bottom:var(--sp-8);">Evidencija koja se sama ažurira, umjesto da je vi ažurirate za nju.</p>
     <div class="cta-row">
       <a href="kontakt.html" class="btn btn-primary">Zatraži demo</a>
-    </div>
+    </div></div>
+    <div class="ph-art"><svg aria-hidden="true" viewBox="0 0 520 400" style="width:100%;max-width:520px;height:auto" fill="none" stroke="#7aa2ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="260" cy="206" rx="235" ry="160" stroke-dasharray="3 9" opacity="0.5"/><ellipse cx="260" cy="206" rx="175" ry="112" stroke-dasharray="2 8" opacity="0.3"/>
+<rect x="90" y="70" width="270" height="230" rx="10" fill="#0a1030"/><line x1="90" y1="100" x2="360" y2="100"/>
+<circle cx="108" cy="85" r="3.5"/><circle cx="122" cy="85" r="3.5"/><circle cx="136" cy="85" r="3.5"/>
+<circle cx="120" cy="132" r="13"/><line x1="146" y1="126" x2="236" y2="126"/><line x1="146" y1="140" x2="200" y2="140"/><rect x="290" y="123" width="56" height="18" rx="9" fill="#7aa2ff" fill-opacity="0.3"/>
+<circle cx="120" cy="184" r="13"/><line x1="146" y1="178" x2="246" y2="178"/><line x1="146" y1="192" x2="210" y2="192"/><rect x="290" y="175" width="56" height="18" rx="9"/>
+<circle cx="120" cy="236" r="13"/><line x1="146" y1="230" x2="226" y2="230"/><line x1="146" y1="244" x2="196" y2="244"/><rect x="290" y="227" width="56" height="18" rx="9" fill="#7aa2ff" fill-opacity="0.3"/>
+<line x1="106" y1="270" x2="344" y2="270" stroke-dasharray="4 5"/>
+<rect x="330" y="150" width="130" height="170" rx="10" fill="#0a1030"/><circle cx="395" cy="198" r="22"/><path d="M366 262c0-18 13-26 29-26s29 8 29 26"/><line x1="350" y1="286" x2="440" y2="286"/><line x1="362" y1="300" x2="428" y2="300"/><rect x="372" y="160" width="46" height="8" rx="4"/>
+<rect x="60" y="300" width="110" height="70" rx="8" fill="#0a1030"/><line x1="60" y1="322" x2="170" y2="322"/><path d="M78 344l10 10 20-22"/><line x1="124" y1="336" x2="156" y2="336"/><line x1="124" y1="350" x2="146" y2="350"/>
+</svg></div></div>
   </div>
 </header>
 
