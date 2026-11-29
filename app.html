@@ -70,6 +70,34 @@
     --ink: #2a1200;
     --line: #f0c4a0;
   }
+  /* Domaćin — tirkizna tema */
+  html.tema-domacin {
+    --sb-bg: #04222a;
+    --sb-bg2: #063541;
+    --sb-active: #0f766e;
+    --sb-active-border: #2dd4bf;
+    --sb-active-btn: #0f766e;
+    --sb-h1-color: #2dd4bf;
+    --accent: #0f766e;
+    --accent-soft: #d5f5f0;
+    --row-alt: #eaf8f6;
+    --btn-primary-bg: #0f766e;
+    --btn-primary-hover: #0d9488;
+    --header-accent: #0f766e;
+    --header-soft: #d5f5f0;
+    --ink: #04222a;
+    --line: #9fdcd3;
+  }
+  .dm-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+  .dm-tab{padding:9px 18px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);}
+  .dm-tab.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .dm-cal{border-collapse:collapse;font-size:11px;min-width:100%;}
+  .dm-cal th,.dm-cal td{border:1px solid var(--line);padding:0;text-align:center;height:30px;min-width:26px;}
+  .dm-cal th{background:var(--accent);color:#fff;font-size:10px;}
+  .dm-cal td.dm-obj{text-align:left;padding:4px 10px;min-width:150px;font-weight:600;background:#fff;position:sticky;left:0;}
+  .dm-cal td.zauzeto{background:#0d9488;color:#fff;cursor:pointer;}
+  .dm-cal td.upit{background:#f59e0b;color:#fff;cursor:pointer;}
+  .dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;}
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -134,6 +162,7 @@
   .sidebar-logo h1.mod-kadrovska { color: #6ea8fe; }
   .sidebar-logo h1.mod-obracun   { color: #4ade80; }
   .sidebar-logo h1.mod-troskovi  { color: #fb923c; }
+  .sidebar-logo h1.mod-domacin   { color: #2dd4bf; }
 
   /* Firma dropdown */
   .firma-dropdown-wrap { position: relative; margin-top: 6px; }
@@ -695,6 +724,9 @@
     <button class="module-btn" id="modBtn_troskovi" onclick="switchModule('troskovi')" type="button" style="display:none;">
       <span class="mod-ico">📦</span> Troškovi
     </button>
+    <button class="module-btn" id="modBtn_domacin" onclick="switchModule('domacin')" type="button" style="display:none;">
+      <span class="mod-ico">🏡</span> Domaćin
+    </button>
   </div>
 
   <!-- Zaposleni -->
@@ -910,6 +942,74 @@
     <div class="table-wrap" style="max-height:60vh;">
       <div id="ob_zaposleniBody"></div>
     </div>
+  </div>
+</div>
+
+
+<!-- ═══ MODUL: DOMAĆIN ═══════════════════════════════════════════════════ -->
+<div id="modul_domacin" style="display:none; padding:0 24px 60px;">
+  <div style="display:flex; align-items:center; gap:12px; border-bottom:3px solid #0f766e; padding-bottom:14px; margin-bottom:20px;">
+    <span style="font-size:28px;">🏡</span>
+    <div>
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#0f766e;">DND Solutions</div>
+      <h1 style="font-family:'IBM Plex Sans',Georgia,serif; font-size:26px; margin:2px 0 0;">Domaćin</h1>
+    </div>
+  </div>
+
+  <div class="dm-tabs">
+    <button type="button" class="dm-tab on" id="dmTab_kal" onclick="dmTab('kal')">Kalendar</button>
+    <button type="button" class="dm-tab" id="dmTab_rez" onclick="dmTab('rez')">Rezervacije</button>
+    <button type="button" class="dm-tab" id="dmTab_obj" onclick="dmTab('obj')">Objekti</button>
+  </div>
+
+  <div id="dmPane_kal" class="section">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+      <button type="button" class="small" onclick="dmMjesecPomak(-1)">‹</button>
+      <h3 id="dmMjesecNaslov" style="margin:0;min-width:170px;text-align:center;"></h3>
+      <button type="button" class="small" onclick="dmMjesecPomak(1)">›</button>
+      <span style="font-size:12px;color:var(--muted);margin-left:10px;">Zeleno = potvrđeno, narandžasto = upit</span>
+    </div>
+    <div style="overflow-x:auto;" id="dmKalendar"></div>
+  </div>
+
+  <div id="dmPane_rez" class="section" style="display:none;">
+    <h3 id="dmRezNaslov">Nova rezervacija</h3>
+    <div class="dm-grid">
+      <div class="field"><label>Objekat</label><select id="dmR_obj"></select></div>
+      <div class="field"><label>Gost</label><input type="text" id="dmR_gost" placeholder="Ime i prezime"></div>
+      <div class="field"><label>Telefon</label><input type="text" id="dmR_tel"></div>
+      <div class="field"><label>E-mail</label><input type="text" id="dmR_mail"></div>
+      <div class="field"><label>Dolazak</label><input type="date" id="dmR_dol"></div>
+      <div class="field"><label>Odlazak</label><input type="date" id="dmR_odl"></div>
+      <div class="field"><label>Broj gostiju</label><input type="number" id="dmR_br" min="1" value="2"></div>
+      <div class="field"><label>Ukupno (KM)</label><input type="number" id="dmR_uk" min="0" step="0.01"></div>
+      <div class="field"><label>Status</label><select id="dmR_st"><option value="potvrdjeno">Potvrđeno</option><option value="upit">Upit</option><option value="otkazano">Otkazano</option></select></div>
+      <div class="field"><label>Napomena</label><input type="text" id="dmR_nap"></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button type="button" class="primary" id="dmR_save" onclick="dmSnimiRez()">Snimi rezervaciju</button>
+      <button type="button" onclick="dmIsprazniRez()">Očisti</button>
+    </div>
+    <h3 style="margin-top:26px;">Sve rezervacije</h3>
+    <div id="dmRezLista"></div>
+  </div>
+
+  <div id="dmPane_obj" class="section" style="display:none;">
+    <h3 id="dmObjNaslov">Novi objekat</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Apartmani, sobe ili cijeli objekti koje izdajete.</p>
+    <div class="dm-grid">
+      <div class="field"><label>Naziv</label><input type="text" id="dmO_naziv" placeholder="npr. Apartman Una"></div>
+      <div class="field"><label>Tip</label><select id="dmO_tip"><option>Apartman</option><option>Soba</option><option>Kuća</option><option>Hotel</option></select></div>
+      <div class="field"><label>Kapacitet (gostiju)</label><input type="number" id="dmO_kap" min="1" value="2"></div>
+      <div class="field"><label>Cijena po noći (KM)</label><input type="number" id="dmO_cij" min="0" step="0.01"></div>
+      <div class="field"><label>Napomena</label><input type="text" id="dmO_nap"></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button type="button" class="primary" onclick="dmSnimiObj()">Snimi objekat</button>
+      <button type="button" onclick="dmIsprazniObj()">Očisti</button>
+    </div>
+    <h3 style="margin-top:26px;">Moji objekti</h3>
+    <div id="dmObjLista"></div>
   </div>
 </div>
 
@@ -2128,9 +2228,9 @@ function defaultPermissions(level) {
 }
 
 // Dostupni moduli platforme (ekrani koje mijenja module-switcher)
-const MODULI = ['kadrovska', 'obracun', 'troskovi'];
-const MODULI_LABELS = { kadrovska: 'Kadrovska evidencija', obracun: 'Obračun plata', troskovi: 'Troškovi' };
-const MODULI_ICONS  = { kadrovska: '👥', obracun: '💰', troskovi: '📦' };
+const MODULI = ['kadrovska', 'obracun', 'troskovi', 'domacin'];
+const MODULI_LABELS = { kadrovska: 'Kadrovska evidencija', obracun: 'Obračun plata', troskovi: 'Troškovi', domacin: 'Domaćin' };
+const MODULI_ICONS  = { kadrovska: '👥', obracun: '💰', troskovi: '📦', domacin: '🏡' };
 function defaultModuli() { return ['kadrovska']; }
 
 // Stavke za dozvole (isto kao moduli, plus "Korisnici" - upravljanje nalozima, nema svoj ekran)
@@ -7330,10 +7430,11 @@ function showAppSection(sectionId) {
   $('appWrap').style.display = 'none';
   const modObracun = document.getElementById('modul_obracun'); if (modObracun) modObracun.style.display = 'none';
   const modTroskovi = document.getElementById('modul_troskovi'); if (modTroskovi) modTroskovi.style.display = 'none';
+  const modDomacin = document.getElementById('modul_domacin'); if (modDomacin) modDomacin.style.display = 'none';
   NAV_PAGE_OVERLAYS.forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('open'); });
   if (sectionId === 'appWrap') {
     $('appWrap').style.display = 'block';
-  } else if (sectionId === 'modul_obracun' || sectionId === 'modul_troskovi') {
+  } else if (sectionId === 'modul_obracun' || sectionId === 'modul_troskovi' || sectionId === 'modul_domacin') {
     const el = document.getElementById(sectionId);
     if (el) el.style.display = '';
   } else {
@@ -7348,6 +7449,7 @@ function showAppSection(sectionId) {
 function vratiNaAktivniModul() {
   if (aktivniModul === 'obracun') showAppSection('modul_obracun');
   else if (aktivniModul === 'troskovi') showAppSection('modul_troskovi');
+  else if (aktivniModul === 'domacin') showAppSection('modul_domacin');
   else showAppSection('appWrap');
 }
 
@@ -7549,6 +7651,7 @@ function osvjeziTrenutniPrikazNakonPromjeneFirme() {
     if (typeof renderArtikli === 'function') renderArtikli();
     return;
   }
+  if (aktivniModul === 'domacin') { dmUcitaj(); return; }
   // Kadrovska (ili nepoznat modul, podrazumijevano)
   render();
   const jeOtvoreno = (id) => { const el = document.getElementById(id); return el && el.classList.contains('open'); };
@@ -7638,6 +7741,152 @@ async function tryRestoreSession() {
 
 // Sidebar se sakriva kroz updateSidebar() koji se poziva iz doLogout ispod
 
+
+// ══ DOMAĆIN (rezervacije smještaja) ═══════════════════════════════════════════
+let dmObjekti = [], dmRez = [], dmMjesec = new Date(), dmUredObj = null, dmUredRez = null;
+dmMjesec.setDate(1);
+const DM_MJESECI = ['Januar','Februar','Mart','April','Maj','Juni','Juli','August','Septembar','Oktobar','Novembar','Decembar'];
+function dmFirmaId() {
+  if (typeof aktivnaFirmaFilter !== 'undefined' && aktivnaFirmaFilter != null) return aktivnaFirmaFilter;
+  return (currentSessionUser && currentSessionUser.firma_id != null) ? currentSessionUser.firma_id : null;
+}
+function dmFmtDatum(iso) { if (!iso) return ''; const p = String(iso).split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function dmNoci(a, b) { return Math.round((new Date(b) - new Date(a)) / 86400000); }
+async function dmUcitaj() {
+  try {
+    const o = await _supabase.from('domacin_objekti').select('*').order('naziv');
+    const r = await _supabase.from('domacin_rezervacije').select('*').order('dolazak');
+    if (o.error) throw o.error; if (r.error) throw r.error;
+    const fid = dmFirmaId();
+    dmObjekti = (o.data || []).filter(x => fid == null || x.firma_id === fid);
+    const ids = new Set(dmObjekti.map(x => x.id));
+    dmRez = (r.data || []).filter(x => ids.has(x.objekat_id));
+  } catch (e) { console.error(e); toast('Greška pri učitavanju Domaćina.'); }
+  dmRender();
+}
+function dmTab(t) {
+  ['kal','rez','obj'].forEach(k => {
+    document.getElementById('dmPane_' + k).style.display = k === t ? '' : 'none';
+    document.getElementById('dmTab_' + k).classList.toggle('on', k === t);
+  });
+  dmRender();
+}
+function dmMjesecPomak(d) { dmMjesec = new Date(dmMjesec.getFullYear(), dmMjesec.getMonth() + d, 1); dmRenderKal(); }
+function dmRender() { dmRenderKal(); dmRenderRez(); dmRenderObj(); dmPopuniObjSelect(); }
+function dmPopuniObjSelect() {
+  const sel = document.getElementById('dmR_obj'); if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = dmObjekti.map(o => `<option value="${o.id}">${escapeXml(o.naziv)}</option>`).join('');
+  if (cur) sel.value = cur;
+}
+function dmRenderKal() {
+  const el = document.getElementById('dmKalendar'); if (!el) return;
+  const g = dmMjesec.getFullYear(), m = dmMjesec.getMonth();
+  document.getElementById('dmMjesecNaslov').textContent = DM_MJESECI[m] + ' ' + g;
+  if (!dmObjekti.length) { el.innerHTML = '<div class="empty">Nema objekata. Dodajte prvi u kartici Objekti.</div>'; return; }
+  const dana = new Date(g, m + 1, 0).getDate();
+  const pad = n => String(n).padStart(2, '0');
+  let h = '<table class="dm-cal"><thead><tr><th style="text-align:left;padding:4px 10px;">Objekat</th>';
+  for (let d = 1; d <= dana; d++) h += `<th>${d}</th>`;
+  h += '</tr></thead><tbody>';
+  dmObjekti.forEach(o => {
+    h += `<tr><td class="dm-obj">${escapeXml(o.naziv)}</td>`;
+    for (let d = 1; d <= dana; d++) {
+      const iso = `${g}-${pad(m + 1)}-${pad(d)}`;
+      const r = dmRez.find(x => x.objekat_id === o.id && x.status !== 'otkazano' && x.dolazak <= iso && iso < x.odlazak);
+      h += r ? `<td class="${r.status === 'upit' ? 'upit' : 'zauzeto'}" title="${escapeXml(r.gost)} (${dmFmtDatum(r.dolazak)} - ${dmFmtDatum(r.odlazak)})" onclick="dmUrediRez(${r.id})"></td>` : '<td></td>';
+    }
+    h += '</tr>';
+  });
+  el.innerHTML = h + '</tbody></table>';
+}
+function dmRenderRez() {
+  const el = document.getElementById('dmRezLista'); if (!el) return;
+  if (!dmRez.length) { el.innerHTML = '<p style="color:var(--muted);font-size:13px;">Nema rezervacija.</p>'; return; }
+  const ime = id => (dmObjekti.find(o => o.id === id) || {}).naziv || '';
+  const lista = dmRez.slice().sort((a, b) => b.dolazak.localeCompare(a.dolazak));
+  const sv = { potvrdjeno: 'Potvrđeno', upit: 'Upit', otkazano: 'Otkazano' };
+  el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Objekat</th><th>Gost</th><th>Dolazak</th><th>Odlazak</th><th>Noći</th><th>Ukupno</th><th>Status</th><th></th></tr></thead><tbody>
+  ${lista.map(r => `<tr><td>${escapeXml(ime(r.objekat_id))}</td><td>${escapeXml(r.gost)}<div style="font-size:11px;color:var(--muted)">${escapeXml(r.telefon || '')}</div></td><td>${dmFmtDatum(r.dolazak)}</td><td>${dmFmtDatum(r.odlazak)}</td><td>${dmNoci(r.dolazak, r.odlazak)}</td><td>${fmtMoney(Number(r.ukupno) || 0)}</td><td>${sv[r.status] || r.status}</td>
+  <td style="white-space:nowrap;"><button type="button" class="small" onclick="dmUrediRez(${r.id})">Izmijeni</button> <button type="button" class="small" onclick="dmBrisiRez(${r.id})">Briši</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function dmRenderObj() {
+  const el = document.getElementById('dmObjLista'); if (!el) return;
+  if (!dmObjekti.length) { el.innerHTML = '<p style="color:var(--muted);font-size:13px;">Nema objekata.</p>'; return; }
+  el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Naziv</th><th>Tip</th><th>Kapacitet</th><th>Cijena / noć</th><th>Napomena</th><th></th></tr></thead><tbody>
+  ${dmObjekti.map(o => `<tr><td>${escapeXml(o.naziv)}</td><td>${escapeXml(o.tip || '')}</td><td>${o.kapacitet || ''}</td><td>${fmtMoney(Number(o.cijena_noc) || 0)}</td><td>${escapeXml(o.napomena || '')}</td>
+  <td style="white-space:nowrap;"><button type="button" class="small" onclick="dmUrediObj(${o.id})">Izmijeni</button> <button type="button" class="small" onclick="dmBrisiObj(${o.id})">Briši</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+// objekti
+function dmIsprazniObj() { dmUredObj = null; ['dmO_naziv','dmO_cij','dmO_nap'].forEach(i => document.getElementById(i).value = ''); document.getElementById('dmO_kap').value = 2; document.getElementById('dmObjNaslov').textContent = 'Novi objekat'; }
+function dmUrediObj(id) {
+  const o = dmObjekti.find(x => x.id === id); if (!o) return;
+  dmUredObj = id; document.getElementById('dmO_naziv').value = o.naziv; document.getElementById('dmO_tip').value = o.tip || 'Apartman';
+  document.getElementById('dmO_kap').value = o.kapacitet || 2; document.getElementById('dmO_cij').value = o.cijena_noc || ''; document.getElementById('dmO_nap').value = o.napomena || '';
+  document.getElementById('dmObjNaslov').textContent = 'Izmjena objekta'; window.scrollTo(0, 0);
+}
+async function dmSnimiObj() {
+  const naziv = document.getElementById('dmO_naziv').value.trim();
+  if (!naziv) { toast('Unesite naziv objekta.'); return; }
+  const row = { naziv, tip: document.getElementById('dmO_tip').value, kapacitet: parseInt(document.getElementById('dmO_kap').value) || 1,
+    cijena_noc: parseFloat(document.getElementById('dmO_cij').value) || 0, napomena: document.getElementById('dmO_nap').value.trim() };
+  const q = dmUredObj ? _supabase.from('domacin_objekti').update(row).eq('id', dmUredObj) : _supabase.from('domacin_objekti').insert(Object.assign(row, { firma_id: dmFirmaId() }));
+  const { error } = await q;
+  if (error) { console.error(error); toast('Greška pri snimanju objekta.'); return; }
+  toast('Objekat snimljen.'); dmIsprazniObj(); dmUcitaj();
+}
+async function dmBrisiObj(id) {
+  if (!confirm('Obrisati objekat i sve njegove rezervacije?')) return;
+  const { error } = await _supabase.from('domacin_objekti').delete().eq('id', id);
+  if (error) { toast('Greška pri brisanju.'); return; }
+  dmUcitaj();
+}
+// rezervacije
+function dmIsprazniRez() { dmUredRez = null; ['dmR_gost','dmR_tel','dmR_mail','dmR_dol','dmR_odl','dmR_uk','dmR_nap'].forEach(i => document.getElementById(i).value = ''); document.getElementById('dmR_br').value = 2; document.getElementById('dmR_st').value = 'potvrdjeno'; document.getElementById('dmRezNaslov').textContent = 'Nova rezervacija'; }
+function dmUrediRez(id) {
+  const r = dmRez.find(x => x.id === id); if (!r) return;
+  dmTab('rez'); dmUredRez = id;
+  document.getElementById('dmR_obj').value = r.objekat_id; document.getElementById('dmR_gost').value = r.gost; document.getElementById('dmR_tel').value = r.telefon || '';
+  document.getElementById('dmR_mail').value = r.email || ''; document.getElementById('dmR_dol').value = r.dolazak; document.getElementById('dmR_odl').value = r.odlazak;
+  document.getElementById('dmR_br').value = r.broj_gostiju || 1; document.getElementById('dmR_uk').value = r.ukupno || ''; document.getElementById('dmR_st').value = r.status || 'potvrdjeno';
+  document.getElementById('dmR_nap').value = r.napomena || ''; document.getElementById('dmRezNaslov').textContent = 'Izmjena rezervacije'; window.scrollTo(0, 0);
+}
+function dmAutoUkupno() {
+  const o = dmObjekti.find(x => String(x.id) === document.getElementById('dmR_obj').value);
+  const a = document.getElementById('dmR_dol').value, b = document.getElementById('dmR_odl').value;
+  if (o && a && b && b > a) document.getElementById('dmR_uk').value = (dmNoci(a, b) * (Number(o.cijena_noc) || 0)).toFixed(2);
+}
+['dmR_obj','dmR_dol','dmR_odl'].forEach(i => document.getElementById(i).addEventListener('change', dmAutoUkupno));
+async function dmSnimiRez() {
+  const objId = parseInt(document.getElementById('dmR_obj').value);
+  const gost = document.getElementById('dmR_gost').value.trim();
+  const dol = document.getElementById('dmR_dol').value, odl = document.getElementById('dmR_odl').value;
+  const st = document.getElementById('dmR_st').value;
+  if (!objId) { toast('Prvo dodajte objekat.'); return; }
+  if (!gost || !dol || !odl) { toast('Unesite gosta, dolazak i odlazak.'); return; }
+  if (odl <= dol) { toast('Odlazak mora biti poslije dolaska.'); return; }
+  if (st !== 'otkazano') {
+    const sukob = dmRez.find(x => x.id !== dmUredRez && x.objekat_id === objId && x.status !== 'otkazano' && x.dolazak < odl && dol < x.odlazak);
+    if (sukob) { toast('Objekat je zauzet u tom periodu (' + sukob.gost + ', ' + dmFmtDatum(sukob.dolazak) + ' - ' + dmFmtDatum(sukob.odlazak) + ').'); return; }
+  }
+  const row = { objekat_id: objId, gost, telefon: document.getElementById('dmR_tel').value.trim(), email: document.getElementById('dmR_mail').value.trim(),
+    dolazak: dol, odlazak: odl, broj_gostiju: parseInt(document.getElementById('dmR_br').value) || 1, ukupno: parseFloat(document.getElementById('dmR_uk').value) || 0,
+    status: st, napomena: document.getElementById('dmR_nap').value.trim() };
+  const q = dmUredRez ? _supabase.from('domacin_rezervacije').update(row).eq('id', dmUredRez) : _supabase.from('domacin_rezervacije').insert(Object.assign(row, { firma_id: dmFirmaId() }));
+  const { error } = await q;
+  if (error) { console.error(error); toast('Greška pri snimanju rezervacije.'); return; }
+  toast('Rezervacija snimljena.'); dmIsprazniRez(); dmUcitaj();
+}
+async function dmBrisiRez(id) {
+  if (!confirm('Obrisati rezervaciju?')) return;
+  const { error } = await _supabase.from('domacin_rezervacije').delete().eq('id', id);
+  if (error) { toast('Greška pri brisanju.'); return; }
+  dmUcitaj();
+}
+
+
 // ══ MODULI ════════════════════════════════════════════════════════════════════
 
 let aktivniModul = 'kadrovska';
@@ -7657,7 +7906,7 @@ async function saveArtikli() {
 function switchModule(modul) {
   aktivniModul = modul;
   // Sakrij sve module
-  ['kadrovska', 'obracun', 'troskovi'].forEach(m => {
+  ['kadrovska', 'obracun', 'troskovi', 'domacin'].forEach(m => {
     const el = document.getElementById('modul_' + m);
     if (el) el.style.display = 'none';
   });
@@ -7672,6 +7921,7 @@ function switchModule(modul) {
     if (el) el.style.display = '';
     if (modul === 'obracun') { renderObracunZaposleni(); }
     if (modul === 'troskovi') renderArtikli();
+    if (modul === 'domacin') dmUcitaj();
   }
   // Ažuriraj module buttone
   MODULI.forEach(m => {
@@ -7679,7 +7929,7 @@ function switchModule(modul) {
     if (btn) btn.classList.toggle('active', m === modul);
   });
   // Ažuriraj sidebar H1 naziv i boju
-  const modulNazivi = { kadrovska: 'Kadrovska', obracun: 'Obračun', troskovi: 'Troškovi' };
+  const modulNazivi = { kadrovska: 'Kadrovska', obracun: 'Obračun', troskovi: 'Troškovi', domacin: 'Domaćin' };
   const h1 = document.getElementById('sidebarModulH1');
   if (h1) {
     h1.textContent = modulNazivi[modul] || modul;
