@@ -180,16 +180,6 @@ em{font-style:normal;background:linear-gradient(120deg,var(--accent-light),var(-
   padding:var(--sp-4) var(--sp-4);transition:border-color .2s,background .2s,box-shadow .25s,transform .25s;
 }
 .chip:hover{border-color:var(--accent);background:var(--surface);box-shadow:0 8px 24px -10px rgba(41,82,227,0.4);transform:translateY(-2px);}
-
-.hero-cards{grid-template-columns:1fr 1fr !important;max-width:980px;}
-.hero-cards .chip{flex-direction:row !important;align-items:center !important;gap:var(--sp-4);}
-.hero-cards .chip-label{margin-top:0 !important;}
-@media (max-width:640px){.hero-cards{grid-template-columns:1fr !important;}}
-.hero-cards .chip{background:rgba(255,255,255,0.06);border-color:var(--dark-border);}
-.hero-cards .chip:hover{background:rgba(255,255,255,0.11);border-color:var(--accent-light);}
-.hero-cards .chip-label span:first-child{color:var(--dark-text);font-size:16px;}
-.hero-cards .chip-label span:last-child{color:var(--dark-text-dim);font-size:13.5px;}
-.hero-cards .chip-icon{background:rgba(255,255,255,0.08);border-color:var(--dark-border);}
 .chip-icon{width:76px;height:76px;border-radius:16px;background:linear-gradient(135deg,rgba(41,82,227,0.22),rgba(255,138,76,0.14));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;}
 .chip-label span:first-child{display:block;font-size:14px;font-weight:600;color:var(--text);}
 .chip-label span:last-child{display:block;font-size:12.5px;color:var(--text-dim);margin-top:2px;}
@@ -342,43 +332,51 @@ footer{background:var(--dark-bg);border-top:1px solid var(--dark-border);padding
 </div>
 
 <!-- HOOK -->
-<header class="section" id="resenje" style="padding-top:calc(var(--sp-24) - 16px);padding-bottom:var(--sp-16);">
+<header class="section" style="padding-top:calc(var(--sp-24) + 24px);padding-bottom:var(--sp-16);">
   <div class="hero-glow"></div>
-  <div class="wrap" style="position:relative;z-index:1;">
-    <div class="reveal" style="max-width:760px;margin-bottom:40px;">
+  <div class="wrap hero-grid">
+    <div class="reveal">
       <div class="eyebrow"><span class="dot"></span>Softver i web sajtovi</div>
-      <h1 style="margin-bottom:var(--sp-4);">Jedan sistem. Svi moduli na jednom mjestu.</h1>
-      <p class="lede" style="max-width:none;">DND Solutions zamjenjuje ručni rad jednim sistemom koji sve pamti, sve povezuje i sve pokazuje u realnom vremenu. Moduli rade zajedno ili pojedinačno - krenete sa onim što vam danas najviše treba. Uz to, izrađujemo web sajtove koji vam dovode klijente.</p>
+      <h1 style="max-width:560px;margin-bottom:var(--sp-4);">Znajte šta se dešava u firmi. I neka vas nađu klijenti.</h1>
+      <p class="lede" style="margin-bottom:var(--sp-8);">Poslovni softver za kadrovsku, obračun i troškove, i web sajtovi koji vam dovode klijente. Sve na jednom mjestu, bez tabela, papira i nagađanja.</p>
+      <div class="cta-row">
+        <a href="kontakt.html" class="btn btn-primary">Zatraži demo</a>
+        <a href="web-sajtovi.html" class="btn btn-ghost">Web sajtovi</a>
+        <a href="#resenje" class="btn btn-ghost">Vidi kako radi ↓</a>
+      </div>
     </div>
-    <div class="grid-4 reveal hero-cards">
-      <a href="kadrovska.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">👥</span>
-        <div class="chip-label" style="margin-top:var(--sp-3);">
-          <span>Kadrovska</span>
-          <span>Evidencija koja se sama ažurira - zaposleni, šihterica, odsustva.</span>
+    <div class="reveal hero-visual">
+      <div class="mockup-window">
+        <div class="mockup-titlebar"><span class="mdot"></span><span class="mdot"></span><span class="mdot"></span></div>
+        <div class="mockup-body">
+          <div class="mockup-stat-row">
+            <div class="mockup-stat"><div class="n">42</div><div class="l">Zaposlenih</div></div>
+            <div class="mockup-stat"><div class="n">3</div><div class="l">Poslovnice</div></div>
+            <div class="mockup-stat"><div class="n">0</div><div class="l">Zaostataka</div></div>
+          </div>
+          <div class="mockup-chart">
+            <div class="bar" style="height:45%;"></div>
+            <div class="bar" style="height:70%;"></div>
+            <div class="bar warm" style="height:55%;"></div>
+            <div class="bar" style="height:85%;"></div>
+            <div class="bar" style="height:60%;"></div>
+            <div class="bar warm" style="height:38%;"></div>
+            <div class="bar" style="height:72%;"></div>
+          </div>
+          <div class="mockup-list">
+            <div class="mockup-list-row">
+              <div class="mockup-avatar"></div>
+              <div class="mockup-lines"><span></span><span></span></div>
+              <div class="mockup-badge">Obračunato</div>
+            </div>
+            <div class="mockup-list-row">
+              <div class="mockup-avatar" style="background:linear-gradient(135deg,var(--accent-warm),#E8823E);"></div>
+              <div class="mockup-lines"><span></span><span></span></div>
+              <div class="mockup-badge">Aktivan</div>
+            </div>
+          </div>
         </div>
-      </a>
-      <a href="obracun.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">💰</span>
-        <div class="chip-label" style="margin-top:var(--sp-3);">
-          <span>Obračun</span>
-          <span>Platni spisak koji se radi sam, umjesto da gubite dane na tabele.</span>
-        </div>
-      </a>
-      <a href="troskovi.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">📦</span>
-        <div class="chip-label" style="margin-top:var(--sp-3);">
-          <span>Troškovi</span>
-          <span>Vidite gdje novac zaista odlazi, prije nego što postane problem.</span>
-        </div>
-      </a>
-      <a href="web-sajtovi.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">🌐</span>
-        <div class="chip-label" style="margin-top:var(--sp-3);">
-          <span>Web sajtovi</span>
-          <span>Sajt koji vas dovodi do klijenata - izrada, domena, hosting i održavanje.</span>
-        </div>
-      </a>
+      </div>
     </div>
   </div>
 </header>
@@ -410,6 +408,49 @@ footer{background:var(--dark-bg);border-top:1px solid var(--dark-border);padding
 </section>
 
 <!-- RESENJE -->
+<section class="section" id="resenje">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px;margin-bottom:var(--sp-12);">
+      <p class="label-mono" style="margin-bottom:var(--sp-3);">Rešenje</p>
+      <h2 style="margin-bottom:var(--sp-6);">Jedan sistem. Svi moduli na jednom mjestu.</h2>
+      <p class="lede" style="max-width:none;">
+        DND Solutions zamjenjuje ručni rad jednim sistemom koji sve pamti, sve povezuje i sve pokazuje u realnom vremenu. Moduli rade zajedno ili pojedinačno - krenete sa onim što vam danas najviše treba.
+      </p>
+    </div>
+
+    <div class="grid-4 reveal">
+      <a href="kadrovska.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
+        <span class="chip-icon">👥</span>
+        <div class="chip-label" style="margin-top:var(--sp-3);">
+          <span>Kadrovska</span>
+          <span>Evidencija koja se sama ažurira - zaposleni, šihterica, odsustva.</span>
+        </div>
+      </a>
+      <a href="obracun.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
+        <span class="chip-icon">💰</span>
+        <div class="chip-label" style="margin-top:var(--sp-3);">
+          <span>Obračun</span>
+          <span>Platni spisak koji se radi sam, umjesto da gubite dane na tabele.</span>
+        </div>
+      </a>
+      <a href="troskovi.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
+        <span class="chip-icon">📦</span>
+        <div class="chip-label" style="margin-top:var(--sp-3);">
+          <span>Troškovi</span>
+          <span>Vidite gdje novac zaista odlazi, prije nego što postane problem.</span>
+        </div>
+      </a>
+      <a href="web-sajtovi.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
+        <span class="chip-icon">🌐</span>
+        <div class="chip-label" style="margin-top:var(--sp-3);">
+          <span>Web sajtovi</span>
+          <span>Sajt koji vas dovodi do klijenata - izrada, domena, hosting i održavanje.</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- DOKAZ -->
 <section class="section dot-texture" style="background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
   <div class="wrap grid-2">
