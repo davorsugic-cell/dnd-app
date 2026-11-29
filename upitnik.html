@@ -291,7 +291,8 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 <style>
 .uq{max-width:760px;margin:0 auto;}
 .uq fieldset{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px 26px 20px;margin:0 0 22px;min-width:0;}
-.uq legend{font-family:var(--font-display);font-size:22px;padding:0 10px;color:var(--text);}
+.uq legend{float:left;width:100%;padding:0;margin:0 0 4px;font-family:var(--font-display);font-size:24px;color:var(--text);}
+.uq legend+*{clear:both;}
 .uq label.q{display:block;font-size:14px;font-weight:600;margin:16px 0 8px;color:var(--text);}
 .uq label.q small{font-weight:400;color:var(--text-dim);}
 .uq input[type=text],.uq input[type=email],.uq input[type=tel],.uq input[type=url],.uq textarea,.uq select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:12px 14px;font:inherit;font-size:15px;}
