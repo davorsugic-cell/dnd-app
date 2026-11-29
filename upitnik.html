@@ -255,6 +255,16 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* MOBILNA POPRAVKA */
+@media (min-width:721px) and (max-width:1200px){
+  .nav-links{gap:18px;}
+  .nav-links a{white-space:nowrap;font-size:13.5px;}
+  .nav-logo-text span:last-child{display:none;}
+  .nav-logo-text span:first-child{white-space:nowrap;}
+  .nav-right{gap:8px;}
+  .nav-right .btn{white-space:nowrap;padding:10px 14px;font-size:13.5px;}
+  nav{gap:14px;}
+}
+@media (min-width:721px) and (max-width:1100px){.nav-logo-text{display:none;}.nav-right .btn-ghost{display:none;}}
 @media (max-width:720px){
   nav{height:64px;padding-left:16px;padding-right:12px;gap:8px;}
   .mobile-menu{top:64px;}
@@ -290,7 +300,9 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 .opts{display:flex;flex-wrap:wrap;gap:10px;}
 .opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:99px;padding:9px 16px;font-size:14px;cursor:pointer;color:var(--text-dim);background:var(--bg);}
 .opts label:has(input:checked){border-color:var(--accent-light);color:var(--text);background:rgba(75,116,245,.18);}
-.opts input{accent-color:#7aa2ff;}
+.opts input{accent-color:#7aa2ff;width:18px!important;height:18px;flex:none;margin:0!important;padding:0!important;}
+.opts label{width:auto!important;margin:0!important;white-space:nowrap;}
+@media(max-width:640px){.opts label{white-space:normal;}}
 .uq .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media(max-width:640px){.uq .row2{grid-template-columns:1fr;}.uq fieldset{padding:20px 16px 14px;}}
 .uq .hp{position:absolute;left:-9999px;}

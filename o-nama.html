@@ -251,6 +251,16 @@ header.section::after{content:'';position:absolute;right:-140px;top:10px;width:7
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* MOBILNA POPRAVKA */
+@media (min-width:721px) and (max-width:1200px){
+  .nav-links{gap:18px;}
+  .nav-links a{white-space:nowrap;font-size:13.5px;}
+  .nav-logo-text span:last-child{display:none;}
+  .nav-logo-text span:first-child{white-space:nowrap;}
+  .nav-right{gap:8px;}
+  .nav-right .btn{white-space:nowrap;padding:10px 14px;font-size:13.5px;}
+  nav{gap:14px;}
+}
+@media (min-width:721px) and (max-width:1100px){.nav-logo-text{display:none;}.nav-right .btn-ghost{display:none;}}
 @media (max-width:720px){
   nav{height:64px;padding-left:16px;padding-right:12px;gap:8px;}
   .mobile-menu{top:64px;}
