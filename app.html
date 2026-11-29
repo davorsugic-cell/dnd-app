@@ -686,6 +686,9 @@
   <!-- Module switcher -->
   <div class="module-switcher" id="moduleSwitcher">
     <div class="module-label">Moduli</div>
+    <button class="module-btn" id="modBtn_pregled" onclick="prikaziPregled()" type="button" style="display:none;">
+      <span class="mod-ico">🏠</span> Pregled
+    </button>
     <button class="module-btn active" id="modBtn_kadrovska" onclick="switchModule('kadrovska')" type="button">
       <span class="mod-ico">👥</span> Kadrovska evidencija
     </button>
@@ -888,6 +891,18 @@
   </div>
 
   <div class="footer-credit">Design by DND Solutions</div>
+</div>
+
+<!-- ═══ PREGLED (naslovnica sa karticama modula) ═══════════════════════ -->
+<div id="modul_pregled" style="display:none; padding:0 24px 60px;">
+  <div style="display:flex; align-items:center; gap:12px; border-bottom:3px solid #1F3D7A; padding-bottom:14px; margin-bottom:24px;">
+    <span style="font-size:28px;">🏠</span>
+    <div>
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#1F3D7A;">DND Solutions</div>
+      <h1 style="font-family:'IBM Plex Sans',Georgia,serif; font-size:26px; margin:2px 0 0;">Pregled</h1>
+    </div>
+  </div>
+  <div id="pregledKartice" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; max-width:1000px;"></div>
 </div>
 
 <!-- ═══ MODUL: OBRAČUN PLATA ═══════════════════════════════════════════ -->
@@ -7328,6 +7343,7 @@ const NAV_PAGE_OVERLAYS = ['radnaMjestaOverlay','odjeliOverlay','tipUgovoraOverl
 // Prikaži jednu sekciju preko cijelog ekrana, sakrij sve ostale (Zaposleni, module, ostale stranice)
 function showAppSection(sectionId) {
   $('appWrap').style.display = 'none';
+  const modPregled = document.getElementById('modul_pregled'); if (modPregled) modPregled.style.display = 'none';
   const modObracun = document.getElementById('modul_obracun'); if (modObracun) modObracun.style.display = 'none';
   const modTroskovi = document.getElementById('modul_troskovi'); if (modTroskovi) modTroskovi.style.display = 'none';
   NAV_PAGE_OVERLAYS.forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('open'); });
@@ -7619,6 +7635,8 @@ async function ulogujKorisnika(user) {
   initFirmaDropdown();
   resetInactivityTimer();
   await loadData();
+  // Korisnik sa više modula prvo vidi pregled (kartice modula); sa jednim ide direktno u modul
+  if (dostupniEkranskiModuli().length > 1) prikaziPregled();
 }
 
 // "Ostani prijavljen" - ako postoji nedavna sesija u localStorage (unutar SESSION_MAX_AGE_MS),
@@ -7656,6 +7674,12 @@ async function saveArtikli() {
 
 function switchModule(modul) {
   aktivniModul = modul;
+  const modPregled = document.getElementById('modul_pregled'); if (modPregled) modPregled.style.display = 'none';
+  const btnPregled = document.getElementById('modBtn_pregled'); if (btnPregled) btnPregled.classList.remove('active');
+  // Vrati grupe u sidebaru koje je sakrio Pregled (grupa Obračun se podešava niže)
+  document.querySelectorAll('.sidebar-group-title, .sidebar-group-items').forEach(el => {
+    if (el.id !== 'sbGroupObracunTitle' && el.id !== 'sbGroupObracunItems') el.style.display = '';
+  });
   // Sakrij sve module
   ['kadrovska', 'obracun', 'troskovi'].forEach(m => {
     const el = document.getElementById('modul_' + m);
@@ -7867,6 +7891,51 @@ function renderModuleCheckboxes() {
   });
 }
 
+// ── PREGLED: naslovnica sa karticama svih modula koje korisnik smije koristiti ──
+const PREGLED_MODULI = {
+  kadrovska: { ico: '👥', naziv: 'Kadrovska evidencija', opis: 'Evidencija koja se sama ažurira - zaposleni, šihterica, odsustva.' },
+  obracun:   { ico: '💰', naziv: 'Obračun plata',        opis: 'Platni spisak koji se radi sam, umjesto da gubite dane na tabele.' },
+  troskovi:  { ico: '📦', naziv: 'Troškovi',             opis: 'Vidite gdje novac zaista odlazi, prije nego što postane problem.' }
+};
+function dostupniEkranskiModuli() {
+  let m = dostupneStavkeZaKorisnika(currentSessionUser).filter(x => MODULI.includes(x));
+  if (!m.length) m = ['kadrovska'];
+  return m;
+}
+function prikaziPregled() {
+  const moduli = dostupniEkranskiModuli();
+  // Postavi osnovno stanje (tema, sidebar), pa onda sakrij sve module i prikaži pregled
+  switchModule(moduli.includes('kadrovska') ? 'kadrovska' : moduli[0]);
+  ['sb_zaposleni','sb_radnaMjesta','sb_odjeli','sb_tipUgovora','sb_strucnaSprema',
+   'sb_praznici','sb_firme','sb_komitenti','sb_goPodesavanja',
+   'sb_reports','sb_expiry','sb_go','sb_sihterica','sb_users','sb_audit',
+   'sbGroupObracunTitle','sbGroupObracunItems'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.sidebar-group-title, .sidebar-group-items').forEach(el => { el.style.display = 'none'; });
+  MODULI.forEach(m => { const b = document.getElementById('modBtn_' + m); if (b) b.classList.remove('active'); });
+  const bp = document.getElementById('modBtn_pregled'); if (bp) bp.classList.add('active');
+  const h1 = document.getElementById('sidebarModulH1');
+  if (h1) { h1.textContent = 'Pregled'; h1.className = 'mod-kadrovska'; }
+  document.documentElement.className = '';
+  $('appWrap').style.display = 'none';
+  ['modul_obracun','modul_troskovi'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  const box = document.getElementById('pregledKartice');
+  box.innerHTML = moduli.map(m => {
+    const k = PREGLED_MODULI[m];
+    return '<button type="button" class="pregled-kartica" onclick="switchModule(\'' + m + '\')" ' +
+      'style="text-align:left;cursor:pointer;background:var(--surface,#fff);border:1px solid var(--border,#d9e0ec);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;font-family:inherit;white-space:normal;transition:transform .15s,box-shadow .15s;" ' +
+      'onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 8px 24px -10px rgba(41,82,227,.4)\'" ' +
+      'onmouseout="this.style.transform=\'\';this.style.boxShadow=\'\'">' +
+      '<span style="font-size:34px;">' + k.ico + '</span>' +
+      '<span style="font-size:17px;font-weight:700;color:var(--text,#16243d);">' + k.naziv + '</span>' +
+      '<span style="font-size:13px;font-weight:400;color:var(--muted,#5b6b85);line-height:1.4;white-space:normal;">' + k.opis + '</span>' +
+      '</button>';
+  }).join('');
+  $('modul_pregled').style.display = '';
+  window.scrollTo(0, 0);
+}
+
 // ── updateModuleSwitcher - prikaži module buttone (poziva se iz updateSidebar) ──
 function updateModuleSwitcher() {
   const u = currentSessionUser;
@@ -7880,6 +7949,7 @@ function updateModuleSwitcher() {
   });
   const ms = document.getElementById('moduleSwitcher');
   if (ms) ms.style.display = screenModuli.length > 1 ? '' : 'none';
+  const btnPreg = document.getElementById('modBtn_pregled'); if (btnPreg) btnPreg.style.display = screenModuli.length > 1 ? '' : 'none';
   // Ako je trenutno aktivan modul postao nedostupan, prebaci na prvi dostupan
   if (typeof aktivniModul !== 'undefined' && !screenModuli.includes(aktivniModul)) {
     switchModule(screenModuli[0] || 'kadrovska');
