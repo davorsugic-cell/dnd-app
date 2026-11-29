@@ -10,4 +10,4 @@ jobs:
       - name: Ping Supabase
         run: |
           curl -fsS "https://qyucalgapguivrgnogbr.supabase.co/rest/v1/users?select=id&limit=1" \
-            -H "apikey: " -H "Authorization: Bearer "
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5dWNhbGdhcGd1aXZyZ25vZ2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjY3OTMsImV4cCI6MjA5NzMwMjc5M30.9i2TeockxwwzXRWEPHw7UfrQfdkgbLUeC2NAIDcE9S0" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5dWNhbGdhcGd1aXZyZ25vZ2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MjY3OTMsImV4cCI6MjA5NzMwMjc5M30.9i2TeockxwwzXRWEPHw7UfrQfdkgbLUeC2NAIDcE9S0" > /dev/null
