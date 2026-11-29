@@ -295,7 +295,29 @@ footer{background:var(--dark-bg);border-top:1px solid var(--dark-border);padding
   .grid-3{grid-template-columns:1fr;}
 }
 
+
+/* ===== TEMA: NOIR PLAVA ===== */
+:root{--bg:#070b1a;--bg-alt:#0a1030;--surface:#0e173f;--border:rgba(122,162,255,0.20);--text:#eef2ff;--text-dim:#aab6d8;--accent:#2952E3;--accent-light:#7aa2ff;--dark-bg:#060919;--dark-bg-2:#0a1236;--dark-bg-3:#0f1d5a;--font-display:'Playfair Display','Inter',serif;}
+body{background:radial-gradient(900px 600px at 88% 0%,rgba(75,116,245,0.13),transparent 60%),radial-gradient(700px 500px at 0% 70%,rgba(75,116,245,0.07),transparent 60%),#070b1a;}
+h1,h2,h3{font-weight:500;}
+header.section h1{font-size:clamp(34px,4.6vw,60px);line-height:1.06;}
+.hero-grid h1{font-size:clamp(36px,5.2vw,68px);}
+nav{height:84px;}
+.mobile-menu{top:84px;}
+.nav-logo{gap:14px;}
+.nav-logo-icon{height:64px;padding:0;border:none;background:none;border-radius:0;}
+.nav-logo-text span:first-child{font-family:'Inter',sans-serif;font-weight:600;}
+@media (max-width:720px){nav{height:72px;}.mobile-menu{top:72px;}.nav-logo-icon{height:48px;}}
+header.section::after{content:'';position:absolute;right:-140px;top:10px;width:760px;height:480px;background:url('dnd-logo.png') no-repeat center/contain;opacity:0.06;pointer-events:none;z-index:0;}
+.chip-icon{background:rgba(75,116,245,0.12);border:1px solid rgba(122,162,255,0.45);}
+.chip-icon svg{width:36px;height:36px;stroke:#7aa2ff;}
+.chip:hover{background:var(--surface);}
+.eyebrow{background:rgba(75,116,245,0.10);}
+.stat-cell .n{font-family:'Inter',sans-serif;}
+.mockup-stat .n{font-family:'Inter',sans-serif;}
+.btn-primary{box-shadow:0 6px 20px -6px rgba(41,82,227,0.7);}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -346,38 +368,22 @@ footer{background:var(--dark-bg);border-top:1px solid var(--dark-border);padding
       </div>
     </div>
     <div class="reveal hero-visual">
-      <div class="mockup-window">
-        <div class="mockup-titlebar"><span class="mdot"></span><span class="mdot"></span><span class="mdot"></span></div>
-        <div class="mockup-body">
-          <div class="mockup-stat-row">
-            <div class="mockup-stat"><div class="n">42</div><div class="l">Zaposlenih</div></div>
-            <div class="mockup-stat"><div class="n">3</div><div class="l">Poslovnice</div></div>
-            <div class="mockup-stat"><div class="n">0</div><div class="l">Zaostataka</div></div>
-          </div>
-          <div class="mockup-chart">
-            <div class="bar" style="height:45%;"></div>
-            <div class="bar" style="height:70%;"></div>
-            <div class="bar warm" style="height:55%;"></div>
-            <div class="bar" style="height:85%;"></div>
-            <div class="bar" style="height:60%;"></div>
-            <div class="bar warm" style="height:38%;"></div>
-            <div class="bar" style="height:72%;"></div>
-          </div>
-          <div class="mockup-list">
-            <div class="mockup-list-row">
-              <div class="mockup-avatar"></div>
-              <div class="mockup-lines"><span></span><span></span></div>
-              <div class="mockup-badge">Obračunato</div>
-            </div>
-            <div class="mockup-list-row">
-              <div class="mockup-avatar" style="background:linear-gradient(135deg,var(--accent-warm),#E8823E);"></div>
-              <div class="mockup-lines"><span></span><span></span></div>
-              <div class="mockup-badge">Aktivan</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <svg aria-hidden="true" viewBox="0 0 520 420" style="width:100%;max-width:560px;height:auto;margin:0 auto" fill="none" stroke="#7aa2ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="260" cy="214" rx="230" ry="150" stroke-dasharray="3 9" opacity="0.55"/><ellipse cx="260" cy="214" rx="170" ry="105" stroke-dasharray="2 8" opacity="0.35"/>
+<rect x="110" y="86" width="300" height="196" rx="8" fill="#0a1030"/><line x1="110" y1="112" x2="410" y2="112"/>
+<circle cx="126" cy="99" r="3.5"/><circle cx="140" cy="99" r="3.5"/><circle cx="154" cy="99" r="3.5"/>
+<rect x="128" y="130" width="120" height="14" rx="2" fill="#7aa2ff" fill-opacity="0.35"/>
+<line x1="128" y1="160" x2="236" y2="160"/><line x1="128" y1="174" x2="200" y2="174"/><rect x="128" y="196" width="64" height="22" rx="2"/>
+<rect x="272" y="130" width="120" height="84" rx="3"/><path d="M272 196 L304 170 L330 188 L358 156 L392 190"/>
+<rect x="128" y="232" width="264" height="34" rx="3" stroke-dasharray="4 5"/>
+<path d="M90 300 L430 300 L452 330 L68 330 Z" fill="#0a1030"/>
+<path d="M392 56 L440 36 L488 56 L488 108 L440 128 L392 108 Z" fill="#0a1030"/><path d="M392 56 L440 76 L488 56 M440 76 L440 128"/>
+<path d="M60 150 L90 132 L120 150 L120 186 L90 204 L60 186 Z"/><path d="M60 150 L90 168 L120 150 M90 168 L90 204"/>
+<path d="M410 200 Q470 220 440 270" stroke-dasharray="3 6"/><path d="M436 264 L440 274 L430 272"/>
+<line x1="40" y1="372" x2="480" y2="372" opacity="0.4"/><line x1="40" y1="384" x2="300" y2="384" opacity="0.25"/>
+</svg>
     </div>
+  </div>
   </div>
 </header>
 
@@ -420,28 +426,28 @@ footer{background:var(--dark-bg);border-top:1px solid var(--dark-border);padding
 
     <div class="grid-4 reveal">
       <a href="kadrovska.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">👥</span>
+        <span class="chip-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="6"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13"/><circle cx="34" cy="19" r="5"/><path d="M32 28c7 0 11 4 11 11"/></svg></span>
         <div class="chip-label" style="margin-top:var(--sp-3);">
           <span>Kadrovska</span>
           <span>Evidencija koja se sama ažurira - zaposleni, šihterica, odsustva.</span>
         </div>
       </a>
       <a href="obracun.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">💰</span>
+        <span class="chip-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="12" rx="14" ry="6"/><path d="M10 12v10c0 3.3 6.3 6 14 6s14-2.7 14-6V12"/><path d="M10 22v10c0 3.3 6.3 6 14 6s14-2.7 14-6V22"/></svg></span>
         <div class="chip-label" style="margin-top:var(--sp-3);">
           <span>Obračun</span>
           <span>Platni spisak koji se radi sam, umjesto da gubite dane na tabele.</span>
         </div>
       </a>
       <a href="troskovi.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">📦</span>
+        <span class="chip-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h36"/><rect x="9" y="24" width="7" height="16" rx="1"/><rect x="20.5" y="14" width="7" height="26" rx="1"/><rect x="32" y="6" width="7" height="34" rx="1"/></svg></span>
         <div class="chip-label" style="margin-top:var(--sp-3);">
           <span>Troškovi</span>
           <span>Vidite gdje novac zaista odlazi, prije nego što postane problem.</span>
         </div>
       </a>
       <a href="web-sajtovi.html" class="chip" style="flex-direction:column;align-items:flex-start;padding:var(--sp-6);">
-        <span class="chip-icon">🌐</span>
+        <span class="chip-icon"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7" ry="17"/><path d="M7 24h34M10 14h28M10 34h28"/></svg></span>
         <div class="chip-label" style="margin-top:var(--sp-3);">
           <span>Web sajtovi</span>
           <span>Sajt koji vas dovodi do klijenata - izrada, domena, hosting i održavanje.</span>
