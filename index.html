@@ -181,6 +181,10 @@ em{font-style:normal;background:linear-gradient(120deg,var(--accent-light),var(-
 }
 .chip:hover{border-color:var(--accent);background:var(--surface);box-shadow:0 8px 24px -10px rgba(41,82,227,0.4);transform:translateY(-2px);}
 
+.hero-cards{grid-template-columns:1fr 1fr !important;max-width:980px;}
+.hero-cards .chip{flex-direction:row !important;align-items:center !important;gap:var(--sp-4);}
+.hero-cards .chip-label{margin-top:0 !important;}
+@media (max-width:640px){.hero-cards{grid-template-columns:1fr !important;}}
 .hero-cards .chip{background:rgba(255,255,255,0.06);border-color:var(--dark-border);}
 .hero-cards .chip:hover{background:rgba(255,255,255,0.11);border-color:var(--accent-light);}
 .hero-cards .chip-label span:first-child{color:var(--dark-text);font-size:16px;}
